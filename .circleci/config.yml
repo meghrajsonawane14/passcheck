@@ -10,7 +10,7 @@ jobs:
 
       - add_ssh_keys:
           fingerprints:
-            - "YOUR_FINGERPRINT"
+            - "SHA256:GV9eqNF3HfoZWDOUV3m80hOcJ2ht7ACbYj/A28uygEg"
 
       - run:
           name: Add EC2 to known hosts
