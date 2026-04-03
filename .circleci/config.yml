@@ -1,0 +1,34 @@
+version: 2.1
+
+jobs:
+  deploy:
+    docker:
+      - image: cimg/base:stable
+
+    steps:
+      - checkout
+
+      - add_ssh_keys:
+          fingerprints:
+            - "YOUR_FINGERPRINT"
+
+      - run:
+          name: Add EC2 to known hosts
+          command: |
+            ssh-keyscan -H 35.154.97.178 >> ~/.ssh/known_hosts
+
+      - run:
+          name: Deploy to EC2
+          command: |
+            ssh ubuntu@35.154.97.178 "
+              cd /var/www/html &&
+              git pull origin main &&
+              sudo systemctl restart nginx
+            "
+
+workflows:
+  version: 2
+  deploy_pipeline:
+    jobs:
+      - deploy
+
